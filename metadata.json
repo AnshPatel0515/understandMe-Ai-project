@@ -1,0 +1,6 @@
+{
+  "name": "UnderstandMe",
+  "description": "Don't Just Read It. Understand It. A global multilingual AI platform that makes complex documents, images, and technical information simple in your own language.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

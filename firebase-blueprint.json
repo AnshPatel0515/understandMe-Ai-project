@@ -1,0 +1,368 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile, preferences, plan metadata, and usage counters.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "preferredLanguage": { "type": "string", "maxLength": 60 },
+        "preferredStyle": {
+          "type": "string",
+          "enum": ["eli10", "super_simple", "detailed", "step_by_step", "important_points", "qa", "translate_explain"]
+        },
+        "themePreference": { "type": "string", "enum": ["light", "dark"] },
+        "saveConsentDefault": { "type": "boolean" },
+        "plan": { "type": "string", "enum": ["owner", "trial", "free", "basic", "pro", "yearly_pro", "business"] },
+        "subscriptionStatus": { "type": "string", "enum": ["owner", "trialing", "active", "expired", "suspended"] },
+        "billingInterval": { "type": "string", "enum": ["none", "monthly", "yearly"] },
+        "trialStartDate": { "type": "string", "format": "date-time" },
+        "trialEndDate": { "type": "string", "format": "date-time" },
+        "totalExplanations": { "type": "number" },
+        "monthlyExplanations": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "preferredLanguage",
+        "preferredStyle",
+        "themePreference",
+        "saveConsentDefault",
+        "plan",
+        "totalExplanations",
+        "monthlyExplanations",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed administrator role grant.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "ExplanationRecord": {
+      "title": "ExplanationRecord",
+      "description": "Saved explanation metadata and structured AI output stored only with explicit user consent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 240 },
+        "kind": { "type": "string", "enum": ["document", "image", "text"] },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "fileSizeBytes": { "type": "number" },
+        "targetLanguage": { "type": "string", "maxLength": 60 },
+        "style": {
+          "type": "string",
+          "enum": ["eli10", "super_simple", "detailed", "step_by_step", "important_points", "qa", "translate_explain"]
+        },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "isFavorite": { "type": "boolean" },
+        "consentGiven": { "type": "boolean" },
+        "result": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "kind",
+        "fileName",
+        "mimeType",
+        "fileSizeBytes",
+        "targetLanguage",
+        "style",
+        "summary",
+        "isFavorite",
+        "consentGiven",
+        "result",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShareSnapshot": {
+      "title": "ShareSnapshot",
+      "description": "Explicitly user-published shareable explanation snapshot readable by ID.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 240 },
+        "kind": { "type": "string", "enum": ["document", "image", "text"] },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "targetLanguage": { "type": "string", "maxLength": 60 },
+        "style": {
+          "type": "string",
+          "enum": ["eli10", "super_simple", "detailed", "step_by_step", "important_points", "qa", "translate_explain"]
+        },
+        "result": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "kind",
+        "fileName",
+        "targetLanguage",
+        "style",
+        "result",
+        "createdAt"
+      ]
+    },
+    "FeedbackSubmission": {
+      "title": "FeedbackSubmission",
+      "description": "User feedback, contact messages, bug reports, and abuse reports.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "category": { "type": "string", "enum": ["feedback", "contact", "abuse_report", "bug"] },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "userEmail",
+        "category",
+        "subject",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HistoryItem": {
+      "title": "HistoryItem",
+      "description": "Private user-saved AI tool output stored under the owning user account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tool": {
+          "type": "string",
+          "enum": [
+            "explainer",
+            "image",
+            "chat",
+            "quiz",
+            "presentation",
+            "resume",
+            "compare",
+            "mindmap",
+            "video",
+            "website-explainer",
+            "form-assistant",
+            "study-mode",
+            "ask-document",
+            "flashcards",
+            "exam-preparation",
+            "translator",
+            "writing-helper",
+            "pdf-notes",
+            "ocr-scanner",
+            "smart-summary",
+            "ai-tutor"
+          ]
+        },
+        "toolLabel": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 240 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "language": { "type": "string", "maxLength": 60 },
+        "dataJson": { "type": "string", "maxLength": 180000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "tool",
+        "toolLabel",
+        "title",
+        "summary",
+        "language",
+        "dataJson",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FlashcardDeck": {
+      "title": "FlashcardDeck",
+      "description": "Saved user flashcard deck with flip cards and learned tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "language": { "type": "string", "maxLength": 60 },
+        "cardCount": { "type": "number" },
+        "learnedCount": { "type": "number" },
+        "cards": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "language", "cardCount", "learnedCount", "cards", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Completed practice exam result with score, answers, and AI grading explanations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "language": { "type": "string", "maxLength": 60 },
+        "totalQuestions": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "scorePercent": { "type": "number" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "difficulty", "language", "totalQuestions", "correctCount", "scorePercent", "questions", "createdAt"]
+    },
+    "PdfNoteAnnotation": {
+      "title": "PdfNoteAnnotation",
+      "description": "User PDF text highlight and personal study note attached to a document and page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentName": { "type": "string", "maxLength": 240 },
+        "pageNumber": { "type": "number" },
+        "selectedText": { "type": "string", "maxLength": 2000 },
+        "noteText": { "type": "string", "maxLength": 4000 },
+        "color": { "type": "string", "enum": ["yellow", "purple", "blue", "green"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "documentName", "pageNumber", "selectedText", "noteText", "color", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private AI Chat conversation metadata strictly accessible only to the owning authenticated user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "lastMessagePreview": { "type": "string", "maxLength": 240 },
+        "searchText": { "type": "string", "maxLength": 2000 },
+        "language": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "documentContextTitle": { "type": "string", "maxLength": 240 },
+        "pinned": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "lastMessagePreview",
+        "searchText",
+        "language",
+        "documentContextTitle",
+        "pinned",
+        "archived",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConversationMessage": {
+      "title": "ConversationMessage",
+      "description": "Single message within a private AI Chat conversation stored in chronological order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "maxLength": 40000 },
+        "language": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["complete", "streaming", "incomplete", "failed"] },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "ownerId",
+        "role",
+        "content",
+        "language",
+        "status",
+        "orderIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles and preferences."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator access records."
+    },
+    "/users/{userId}/explanations/{explanationId}": {
+      "schema": { "$ref": "#/entities/ExplanationRecord" },
+      "description": "Saved explanations stored per user with explicit consent."
+    },
+    "/shares/{shareId}": {
+      "schema": { "$ref": "#/entities/ShareSnapshot" },
+      "description": "Explicitly shared explanation snapshots accessible by link ID."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackSubmission" },
+      "description": "User feedback, contact inquiries, and abuse reports."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/HistoryItem" },
+      "description": "Private AI History and saved results across all UnderstandMe tools per user."
+    },
+    "/users/{userId}/flashcardDecks/{deckId}": {
+      "schema": { "$ref": "#/entities/FlashcardDeck" },
+      "description": "Saved flashcard decks per user."
+    },
+    "/users/{userId}/examResults/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Saved practice exam results per user."
+    },
+    "/users/{userId}/pdfNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/PdfNoteAnnotation" },
+      "description": "Saved PDF highlights and personal notes per user."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private AI Chat conversations owned exclusively by userId (no Admin read access)."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationMessage" },
+      "description": "Private chronological messages belonging to a user AI Chat conversation."
+    }
+  }
+}

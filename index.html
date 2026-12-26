@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>UnderstandMe — Don't Just Read It. Understand It.</title>
+    <meta
+      name="description"
+      content="Upload complex documents, PDFs, or images and understand them clearly in your own language with structured AI explanations, voice narration, and follow-up chat."
+    />
+    <meta property="og:title" content="UnderstandMe — Don't Just Read It. Understand It." />
+    <meta
+      property="og:description"
+      content="A global multilingual AI platform that makes complicated information simple for everyone."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="UnderstandMe — Don't Just Read It. Understand It." />
+    <meta
+      name="twitter:description"
+      content="Upload anything. Understand everything. In your own language."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          if (window.localStorage.getItem('understandme_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F7F8FC] text-[#20243A] antialiased selection:bg-[#6655E8]/18 selection:text-[#20243A] dark:bg-[#151622] dark:text-[#F3F4FA] dark:selection:bg-[#8B7CF6]/35 dark:selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
